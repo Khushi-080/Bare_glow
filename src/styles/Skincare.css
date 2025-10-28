@@ -1,0 +1,110 @@
+/* Skincare Page Styles */
+.skincare-hero {
+    background: linear-gradient(135deg, var(--beige), var(--cream));
+    padding: 80px 0;
+    text-align: center;
+}
+
+.skincare-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.routine-section {
+    background: var(--white);
+}
+
+.routine-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.routine-card {
+    background: var(--beige);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.routine-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow);
+}
+
+.routine-icon {
+    font-size: 3rem;
+    color: var(--pink);
+    margin-bottom: 20px;
+}
+
+.routine-card h3 {
+    margin-bottom: 15px;
+}
+
+.routine-card ul {
+    list-style: none;
+    text-align: left;
+    padding-left: 0;
+}
+
+.routine-card li {
+    padding: 8px 0;
+    color: var(--light-text);
+}
+
+.routine-card li:before {
+    content: "✓ ";
+    color: var(--pink);
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.tips-section {
+    background: var(--cream);
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.tip-card {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 30px;
+    display: flex;
+    gap: 20px;
+}
+
+.tip-icon {
+    font-size: 2.5rem;
+    color: var(--pink);
+    flex-shrink: 0;
+}
+
+.tip-content h3 {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 992px) {
+    .routine-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .skincare-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .routine-grid {
+        grid-template-columns: 1fr;
+    }
+}
