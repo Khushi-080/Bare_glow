@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bare Glow - Sign Up</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+        :root {
+            --cream: #FFF9F6;
+            --pink: #F8C8DC;
+            --lavender: #D1C4E9;
+            --peach: #FFD6A5;
+            --dark-text: #222222;
+            --light-text: #555555;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--peach), var(--lavender));
+            color: var(--dark-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .signup-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .logo {
+            font-family: 'Georgia', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--pink), var(--lavender));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 50px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            border-color: var(--pink);
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--light-text);
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--pink), var(--peach));
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(248, 200, 220, 0.6);
+        }
+
+        .extra-links {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+
+        .extra-links a {
+            color: var(--pink);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .extra-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* error message */
+        .error {
+            font-size: 0.8rem;
+            color: red;
+            margin-top: 5px;
+            text-align: left;
+            padding-left: 10px;
+        }
+  </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="logo">Bare Glow</div>
+        <h2>Create Your Account</h2>
+        <form id="signupForm" novalidate>
+            <div class="input-group">
+                <input type="text" id="name" name="user_name" placeholder="Full Name" required>
+                <i class="fas fa-user"></i>
+                <div class="error" id="nameError"></div>
+            </div>
+            <div class="input-group">
+                <input type="email" id="email" name="user_email" placeholder="Email" required>
+                <i class="fas fa-envelope"></i>
+                <div class="error" id="emailError"></div>
+            </div>
+            <div class="input-group">
+                <input type="tel" id="phone" name="user_phone" placeholder="Phone Number" required>
+                <i class="fas fa-phone"></i>
+                <div class="error" id="phoneError"></div>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" name="user_password" placeholder="Password" required>
+                <i class="fas fa-lock"></i>
+                <div class="error" id="passwordError"></div>
+            </div>
+            <button type="submit" class="btn-primary">Sign Up</button>
+        </form>
+        <div class="extra-links">
+            <p>Already have an account? <a href="login2.html">Login</a></p>
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  // ✅ Initialize EmailJS
+  (function() {
+    emailjs.init("rR0MuTAl_-_6GxUkJ"); // Replace with your Public Key
+  })();
+
+  const form = document.getElementById("signupForm");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let valid = true;
+
+    // name
+    const name = document.getElementById("name");
+    const nameError = document.getElementById("nameError");
+    if(name.value.trim().length < 3){
+      nameError.textContent = "Name must be at least 3 characters";
+      valid = false;
+    } else {
+      nameError.textContent = "";
+    }
+
+    // email
+    const email = document.getElementById("email");
+    const emailError = document.getElementById("emailError");
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if(!emailPattern.test(email.value)){
+      emailError.textContent = "Invalid email address";
+      valid = false;
+    } else {
+      emailError.textContent = "";
+    }
+
+    // phone
+    const phone = document.getElementById("phone");
+    const phoneError = document.getElementById("phoneError");
+    const phonePattern = /^[6-9][0-9]{9}$/;
+    if(!phonePattern.test(phone.value)){
+      phoneError.textContent = "Enter a valid 10-digit phone number";
+      valid = false;
+    } else {
+      phoneError.textContent = "";
+    }
+
+    // password
+    const password = document.getElementById("password");
+    const passwordError = document.getElementById("passwordError");
+    if(password.value.length < 6){
+      passwordError.textContent = "Password must be at least 6 characters";
+      valid = false;
+    } else {
+      passwordError.textContent = "";
+    }
+
+    // ✅ If valid → send email
+    if(valid){
+      emailjs.sendForm("service_g6e08zv", "template_eui0jai", form)
+        .then(() => {
+          alert("🎉 Sign up successful! Redirecting...");
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 1500);
+        }, (error) => {
+          console.error("❌ Email failed:", error);
+          alert("Signup successful, but email failed to send. Redirecting...");
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 1500);
+        });
+    }
+  });
+</script>
+</body>
+</html>

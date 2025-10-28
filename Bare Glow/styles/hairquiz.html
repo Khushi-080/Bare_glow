@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haircare - Bare Glow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --cream: #FFF9F6;
+            --blue: #C8E6F8;
+            --lavender: #D1C4E9;
+            --peach: #FFD6A5;
+            --beige: #faf3f0;
+            --dark-text: #222222;
+            --light-text: #555555;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--light-text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--blue), var(--lavender));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(200, 230, 248, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(200, 230, 248, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark-text);
+            border: 2px solid var(--blue);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(200, 230, 248, 0.1);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue), var(--lavender));
+            margin: 15px auto;
+            border-radius: 3px;
+        }
+
+        /* Header Styles */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            z-index: 100;
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--blue), var(--lavender));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(200, 230, 248, 0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-menu a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--blue);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover:after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .signup-btn {
+            background: linear-gradient(90deg, var(--blue), var(--lavender));
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(6px) brightness(0.7); /* blur + darken */
+    transform: scale(1.1); /* zoom a little to hide blur edges */
+}
+
+.haircare-hero {
+    position: relative;
+    padding: 120px 0;
+    text-align: center;
+    overflow: hidden;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    background: none; /* remove old gradient background */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1; /* keep text above image */
+    color: var(--white);
+}
+
+        .haircare-hero {
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--lavender), var(--blue));
+        }
+
+        .haircare-hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='1' fill='%23ffffff' opacity='0.5'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .haircare-hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            color: var(--dark-text);
+        }
+
+        .haircare-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--dark-text);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* Introduction Section */
+        .intro {
+            background-color: var(--white);
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .intro-image {
+            height: 350px;
+            background: linear-gradient(45deg, var(--blue), var(--lavender));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Hair Type Section */
+        .hair-types {
+            background-color: var(--beige);
+        }
+
+        .hair-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .hair-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .hair-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .hair-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--blue);
+        }
+
+        .hair-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .hair-card p {
+            margin-bottom: 20px;
+        }
+
+        .hair-quiz {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* Routine Section */
+        .routine {
+            background-color: var(--white);
+        }
+
+        .routine-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .routine-card {
+            background: var(--beige);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .routine-card h3 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--blue);
+        }
+
+        .routine-steps {
+            list-style: none;
+        }
+
+        .routine-steps li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .routine-steps li:last-child {
+            border-bottom: none;
+        }
+
+        .routine-steps .number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--blue);
+            color: white;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-size: 0.9rem;
+        }
+
+        .routine-cta {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* Products Section */
+        .products {
+            background-color: var(--beige);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            height: 180px;
+            background: linear-gradient(45deg, var(--lavender), var(--blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .product-content p {
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        /* Blog Section */
+        .blogs {
+            background-color: var(--white);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .blog-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .blog-image {
+            height: 180px;
+            background: linear-gradient(45deg, var(--peach), var(--blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .blog-content {
+            padding: 20px;
+        }
+
+        .blog-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .read-more {
+            color: var(--blue);
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        /* Tips Section */
+        .tips {
+            background-color: var(--beige);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20,20 L30,30 M70,20 L80,30 M30,70 L20,80 M70,70 L80,80' stroke='%23c8e6f8' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .tip-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .tip-icon {
+            font-size: 1.8rem;
+            color: var(--blue);
+            flex-shrink: 0;
+        }
+
+        /* CTA Section */
+        .cta {
+            text-align: center;
+            background: linear-gradient(135deg, var(--lavender), var(--blue));
+            color: var(--white);
+        }
+
+        .cta h2 {
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            color: var(--white);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .cta-btn {
+            background: var(--white);
+            color: var(--blue);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--white);
+            padding: 60px 0 30px;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--blue), var(--lavender));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .footer-tagline {
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: var(--light-text);
+        }
+
+        .footer-links a:hover {
+            color: var(--blue);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--blue), var(--lavender));
+            color: var(--white);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            color: var(--light-text);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hair-grid, .product-grid, .blog-grid, .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .intro-content, .routine-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .intro-image {
+                order: -1;
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .haircare-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons, .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hair-grid, .product-grid, .blog-grid, .tips-grid, .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .tips-grid {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Bare Glow</a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="skincare.html">Skincare</a></li>
+                <li><a href="haircare.html" style="color: var(--blue);">Haircare</a></li>
+                <li><a href="extratips2.html">Extra Tips</a></li>
+                <li><a href="about2.html">About</a></li>
+                <li><a href="review.html">Review</a></li>
+            </ul>
+            
+            <div class="auth-buttons">
+                <a href="login2.html">Sign In</a>
+                <a href="signup2.html" class="signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="haircare-hero">
+          <div class="hero-bg">
+        <img src="https://i.pinimg.com/736x/6a/e5/42/6ae5423e3fcb93ba68f85a481f0c4abb.jpg" alt="Haircare Background">
+    </div>
+        <div class="container hero-content">
+            <h1>Healthy Hair Starts with Care</h1>
+            <p>Discover routines, product guides, and expert tips for luscious locks every day.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Explore Routines</a>
+                <a href="#" class="btn btn-secondary">Read Blogs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro">
+        <div class="container">
+            <h2 class="section-title">Why Haircare Matters</h2>
+            <div class="intro-content">
+                <div>
+                    <p>Haircare is an essential part of self-expression and confidence. It's not about following trends, but about understanding your hair's unique needs and keeping it healthy. Bare Glow brings routines, reviews, and natural tips that adapt to your lifestyle.</p>
+                    <p>Whether you're dealing with dryness, damage, or just want to enhance your natural texture, we believe that everyone deserves to feel confident with their hair.</p>
+                </div>
+                <div class="intro-image">Haircare Products Collection</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hair Type Section -->
+    <section class="hair-types">
+        <div class="container">
+            <h2 class="section-title">Find What Works for Your Hair</h2>
+            <div class="hair-grid">
+                <div class="hair-card">
+                    <div class="hair-icon"><i class="fas fa-wind"></i></div>
+                    <h3>Straight Hair</h3>
+                    <p>Routines for maintaining volume and preventing oiliness at the roots.</p>
+                </div>
+                
+                <div class="hair-card">
+                    <div class="hair-icon"><i class="fas fa-circle"></i></div>
+                    <h3>Wavy Hair</h3>
+                    <p>Enhancing natural texture while controlling frizz and adding definition.</p>
+                </div>
+                
+                <div class="hair-card">
+                    <div class="hair-icon"><i class="fas fa-ring"></i></div>
+                    <h3>Curly Hair</h3>
+                    <p>Moisture-rich products and techniques to define curls and reduce frizz.</p>
+                </div>
+                
+                <div class="hair-card">
+                    <div class="hair-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>Coily Hair</h3>
+                    <p>Intensive hydration and protective styles to maintain length and health.</p>
+                </div>
+                
+                <div class="hair-card">
+                    <div class="hair-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Damaged Hair</h3>
+                    <p>Repair treatments and gentle products to restore strength and shine.</p>
+                </div>
+                
+                <div class="hair-card">
+                    <div class="hair-icon"><i class="fas fa-question-circle"></i></div>
+                    <h3>Not Sure?</h3>
+                    <p>Take our hair type quiz to discover your hair's unique needs and perfect routine.</p>
+                </div>
+            </div>
+            
+            <div class="hair-quiz">
+                <a href="hairquiz.html" class="btn btn-primary">Take Our Quiz to Know Your Hair Type</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Routine Section -->
+    <section class="routine">
+        <div class="container">
+            <h2 class="section-title">Weekly Routine Breakdown</h2>
+            <div class="routine-container">
+                <div class="routine-card">
+                    <h3><i class="fas fa-shower"></i> Wash Day Routine</h3>
+                    <ul class="routine-steps">
+                        <li><span class="number">1</span> Pre-shampoo treatment - Protect and prepare</li>
+                        <li><span class="number">2</span> Shampoo - Cleanse scalp and roots</li>
+                        <li><span class="number">3</span> Conditioner - Detangle and moisturize</li>
+                        <li><span class="number">4</span> Treatment mask - Weekly deep conditioning</li>
+                        <li><span class="number">5</span> Leave-in products - Style and protect</li>
+                    </ul>
+                </div>
+                
+                <div class="routine-card">
+                    <h3><i class="fas fa-calendar"></i> Maintenance Routine</h3>
+                    <ul class="routine-steps">
+                        <li><span class="number">1</span> Refresh styles - Revive between washes</li>
+                        <li><span class="number">2</span> Scalp care - Massage and treatments</li>
+                        <li><span class="number">3</span> Protective styling - Minimize damage</li>
+                        <li><span class="number">4</span> Night care - Silk protection</li>
+                        <li><span class="number">5</span> Trims - Regular maintenance</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="routine-cta">
+                <p>Consistency is key — proper care creates long-term hair health.</p>
+                <a href="#" class="btn btn-primary">Read Full Routine Guide</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">Haircare Essentials</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">Shampoos</div>
+                    <div class="product-content">
+                        <h3>Shampoos</h3>
+                        <p>Gentle cleansing for your scalp. Find the perfect shampoo for your hair type without stripping natural oils.</p>
+                        <a href="#" class="btn btn-primary">View Best Picks</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">Conditioners</div>
+                    <div class="product-content">
+                        <h3>Conditioners</h3>
+                        <p>Lock in moisture. From lightweight formulas to rich masks, find your perfect hydration match.</p>
+                        <a href="#" class="btn btn-primary">View Best Picks</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">Treatments</div>
+                        <div class="product-content">
+                        <h3>Hair Treatments</h3>
+                        <p>Targeted solutions for concerns. Deep conditioning and repair formulas for specific hair needs.</p>
+                        <a href="#" class="btn btn-primary">View Best Picks</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">Styling</div>
+                    <div class="product-content">
+                        <h3>Styling Products</h3>
+                        <p>Style with protection. Essential for creating looks while minimizing damage and frizz.</p>
+                        <a href="#" class="btn btn-primary">View Best Picks</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">Oils & Serums</div>
+                    <div class="product-content">
+                        <h3>Oils & Serums</h3>
+                        <p>Boost shine and health. Treatments to address specific concerns and enhance natural beauty.</p>
+                        <a href="#" class="btn btn-primary">View Best Picks</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">Scalp Care</div>
+                    <div class="product-content">
+                        <h3>Scalp Care</h3>
+                        <p>Healthy scalp, healthy hair. Specialized formulas that address scalp concerns for better growth.</p>
+                        <a href="#" class="btn btn-primary">View Best Picks</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blogs">
+        <div class="container">
+            <h2 class="section-title">From the Blog</h2>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image">Hair Growth Journey</div>
+                    <div class="blog-content">
+                        <h3>5 Steps for Healthy Hair Growth</h3>
+                        <p>Learn the essential steps for achieving longer, stronger hair, from scalp care to protection.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image">Curly Hair Methods</div>
+                    <div class="blog-content">
+                        <h3>Curly Girl Method: Simplified</h3>
+                        <p>Discover how to enhance your natural curls with this beginner-friendly guide to the CGM.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image">Heat Protection</div>
+                    <div class="blog-content">
+                        <h3>The Truth About Heat Protection</h3>
+                        <p>Debunking myths and understanding what really works in protecting your hair from heat damage.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="tips">
+        <div class="container">
+            <h2 class="section-title">Hair Tips You'll Love</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">💇</div>
+                    <p>Get regular trims every 6-8 weeks to prevent split ends and maintain healthy hair.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">🌡</div>
+                    <p>Use heat protectant always before styling and try to limit heat tools to 2-3 times weekly.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">🧴</div>
+                    <p>Focus shampoo on your scalp and conditioner on your ends for balanced cleansing and moisture.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">🌙</div>
+                    <p>Sleep on a silk or satin pillowcase to reduce friction, prevent breakage and maintain moisture.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">🥑</div>
+                    <p>DIY avocado + honey mask: Mash 1 ripe avocado with 2 tbsp honey for deep hydration.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">💆</div>
+                    <p>Scalp massage for 5 minutes daily to stimulate blood flow and promote hair growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Join the Bare Glow Community</h2>
+            <p>Want personalized haircare routines and exclusive product guides?</p>
+            <div class="cta-buttons">
+                <a href="#" class="cta-btn">Sign Up Free</a>
+                <a href="#" class="cta-btn" style="background: transparent; border: 2px solid white;">Sign In</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">Bare Glow</div>
+                    <p class="footer-tagline">Glow everyday, naturally.</p>
+                </div>
+                
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                      <li><a href="index.html">Home</a></li>
+                        <li><a href="skincare.html">Skincare</a></li>
+                        <li><a href="haircare.html">Haircare</a></li>
+                        <li><a href="extratips2.html">Extra Tips</a></li>
+                        <li><a href="about2.html">About</a></li>
+                        <li><a href="review.html">Review</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Connect With Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 Bare Glow. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beauty Tips - Bare Glow</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Base Styles & Variables */
+    :root {
+      --cream: #FFF9F6;
+      --pink: #F8C8DC;
+      --lavender: #D1C4E9;
+      --peach: #FFD6A5;
+      --beige: #faf3f0;
+      --dark-text: #222222;
+      --light-text: #555555;
+      --white: #ffffff;
+      --shadow: 0 4px 12px rgba(0,0,0,0.05);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--dark-text);
+      background-color: var(--cream);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--light-text);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header Styles */
+    header {
+      position: sticky;
+      top: 0;
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow);
+      z-index: 100;
+      padding: 15px 0;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--pink), var(--lavender));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 10px rgba(248, 200, 220, 0.3);
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-menu a {
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-menu a:after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--pink);
+      transition: var(--transition);
+    }
+
+    .nav-menu a:hover:after {
+      width: 100%;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .signup-btn {
+      background: linear-gradient(90deg, var(--pink), var(--peach));
+      color: var(--white);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 100px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--peach), var(--lavender));
+    }
+
+    .hero:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='1' fill='%23ffffff' opacity='0.5'/%3E%3C/svg%3E");
+      opacity: 0.3;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 20px;
+      color: var(--dark-text);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      color: var(--dark-text);
+    }
+
+    /* Tips Section */
+    .tips-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .tip {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tip:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--pink), var(--lavender));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .tip:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .tip:hover:before {
+      transform: scaleX(1);
+    }
+
+    .tip h2 {
+      font-size: 1.3em;
+      margin-bottom: 12px;
+      color: #e75480;
+    }
+
+    .tip p {
+      font-size: 1em;
+      line-height: 1.5;
+      color: #555;
+    }
+
+    .tip svg {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 12px;
+      color: #e75480;
+      background: #fff0f5;
+      padding: 12px;
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    .tip:hover svg {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, var(--pink), var(--lavender));
+      color: white;
+    }
+
+    /* Filter Buttons */
+    .filter-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      background: var(--white);
+      border: 2px solid var(--pink);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--pink);
+      color: var(--white);
+    }
+
+    /* Search Box */
+    .search-container {
+      max-width: 500px;
+      margin: 30px auto;
+      position: relative;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 15px 20px;
+      border: 2px solid var(--pink);
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .search-box:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(248, 200, 220, 0.3);
+    }
+
+    /* Like Button */
+    .like-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #ccc;
+      transition: var(--transition);
+    }
+
+    .like-btn:hover, .like-btn.active {
+      color: #e75480;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--white);
+      padding: 60px 0 30px;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--pink), var(--lavender));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 15px;
+      display: inline-block;
+    }
+
+    .footer-tagline {
+      color: var(--light-text);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--light-text);
+    }
+
+    .footer-links a:hover {
+      color: var(--pink);
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--pink), var(--lavender));
+      color: var(--white);
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    .social-icons a:hover {
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(0,0,0,0.1);
+      color: var(--light-text);
+    }
+
+    /* Animation Classes */
+    .fade-in {
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      
+      .filter-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .filter-btn {
+        width: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <a href="#" class="logo">Bare Glow</a>
+      
+      <ul class="nav-menu">
+         <li><a href="index.html">Home</a></li>
+        <li><a href="skincare.html">Skincare</a></li>
+        <li><a href="haircare.html" >Haircare</a></li>
+        <li><a href="extratips2.html" style="color: var(--pink);">Extra Tips</a></li>
+        <li><a href="about2.html">About</a></li>
+        <li><a href="review.html">Review</a></li>
+      </ul>
+      
+      <div class="auth-buttons">
+        <a href="login2.html">Sign In</a>
+        <a href="signup2.html" class="signup-btn">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>Beauty Tips & Tricks</h1>
+      <p>Discover expert beauty tips to enhance your natural glow and feel more confident every day</p>
+    </div>
+  </section>
+
+  <!-- Search Box -->
+  <div class="container search-container">
+    <input type="text" class="search-box" placeholder="Search for tips..." id="searchInput">
+  </div>
+
+  <!-- Filter Buttons -->
+  <div class="container filter-buttons">
+    <button class="filter-btn active" data-filter="all">All Tips</button>
+    <button class="filter-btn" data-filter="skincare">Skincare</button>
+    <button class="filter-btn" data-filter="makeup">Makeup</button>
+    <button class="filter-btn" data-filter="haircare">Haircare</button>
+    <button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+  </div>
+
+  <!-- Tips Section -->
+  <div class="container tips-container" id="tipsContainer">
+    <div class="tip fade-in" data-category="skincare">
+      <button class="like-btn" aria-label="Like this tip">
+        <i class="far fa-heart"></i>
+      </button>
+      <i data-lucide="droplet"></i>
+      <h2>🌸 Hydrate Your Skin</h2>
+      <p>Drink at least 8 glasses of water daily and use a good moisturizer to keep your skin glowing and fresh. Hydrated skin is less prone to wrinkles and maintains elasticity.</p>
+    </div>
+
+    <div class="tip fade-in" data-category="skincare">
+      <button class="like-btn" aria-label="Like this tip">
+        <i class="far fa-heart"></i>
+      </button>
+      <i data-lucide="sparkles"></i>
+      <h2>💄 Remove Makeup</h2>
+      <p>Always remove your makeup before sleeping to let your skin breathe and regenerate overnight. Use a gentle makeup remover followed by a cleanser for best results.</p>
+    </div>
+
+    <div class="tip fade-in" data-category="skincare">
+      <button class="like-btn" aria-label="Like this tip">
+        <i class="far fa-heart"></i>
+      </button>
+      <i data-lucide="sun"></i>
+      <h2>☀ Sunscreen Always</h2>
+      <p>Protect your skin from UV rays by applying sunscreen with at least SPF 30 every day, even on cloudy days. Reapply every 2 hours when outdoors.</p>
+    </div>
+
+    <div class="tip fade-in" data-category="makeup">
+      <button class="like-btn" aria-label="Like this tip">
+        <i class="far fa-heart"></i>
+      </button>
+      <i data-lucide="brush"></i>
+      <h2>🖌 Clean Brushes</h2>
+      <p>Wash your makeup brushes weekly to avoid bacteria buildup that can cause breakouts. Use a gentle shampoo or brush cleaner for best results.</p>
+    </div>
+
+    <div class="tip fade-in" data-category="lifestyle">
+      <button class="like-btn" aria-label="Like this tip">
+        <i class="far fa-heart"></i>
+      </button>
+      <i data-lucide="moon"></i>
+      <h2>🌙 Beauty Sleep</h2>
+      <p>Get 7-8 hours of quality sleep each night to allow your skin to repair itself. Use a silk pillowcase to reduce friction and prevent sleep wrinkles.</p>
+    </div>
+
+    <div class="tip fade-in" data-category="haircare">
+      <button class="like-btn" aria-label="Like this tip">
+        <i class="far fa-heart"></i>
+      </button>
+      <i data-lucide="egg"></i>
+      <h2>🥑 Hair Masks</h2>
+      <p>Treat your hair to a nourishing mask once a week. Try natural options like avocado, honey, or coconut oil for deep conditioning and shine.</p>
+    </div>
+
+    <div class="tip fade-in" data-category="skincare">
+      <button class="like-btn" aria-label="Like this tip">
+        <i class="far fa-heart"></i>
+      </button>
+      <i data-lucide="leaf"></i>
+      <h2>🌿 Exfoliate Gently</h2>
+      <p>Exfoliate 1-2 times per week to remove dead skin cells and reveal brighter skin. Choose chemical exfoliants (AHAs/BHAs) over physical scrubs for sensitive skin.</p>
+    </div>
+
+    <div class="tip fade-in" data-category="lifestyle">
+      <button class="like-btn" aria-label="Like this tip">
+        <i class="far fa-heart"></i>
+      </button>
+      <i data-lucide="heart"></i>
+      <h2>💖 Stress Management</h2>
+      <p>Practice stress-reducing activities like meditation, yoga, or walking. High stress levels can lead to breakouts, dull skin, and hair loss.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <div class="footer-logo">Bare Glow</div>
+          <p class="footer-tagline">Glow everyday, naturally.</p>
+        </div>
+        
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+                        <li><a href="skincare.html">Skincare</a></li>
+                        <li><a href="haircare.html">Haircare</a></li>
+                        <li><a href="extratips2.html">Extra Tips</a></li>
+                        <li><a href="about2.html">About</a></li>
+                        <li><a href="review.html">Review</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4>Connect With Us</h4>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>© 2025 Bare Glow. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // DOM Elements
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const tips = document.querySelectorAll('.tip');
+    const searchInput = document.getElementById('searchInput');
+    const likeButtons = document.querySelectorAll('.like-btn');
+    
+    // Filter functionality
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Remove active class from all buttons
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        
+        // Add active class to clicked button
+        button.classList.add('active');
+        
+        // Get filter value
+        const filterValue = button.getAttribute('data-filter');
+        
+        // Filter tips
+        tips.forEach(tip => {
+          if (filterValue === 'all' || tip.getAttribute('data-category') === filterValue) {
+            tip.style.display = 'block';
+          } else {
+            tip.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    // Search functionality
+    searchInput.addEventListener('input', () => {
+      const searchTerm = searchInput.value.toLowerCase();
+      
+      tips.forEach(tip => {
+        const tipText = tip.textContent.toLowerCase();
+        if (tipText.includes(searchTerm)) {
+          tip.style.display = 'block';
+        } else {
+          tip.style.display = 'none';
+        }
+      });
+    });
+    
+    // Like functionality
+    likeButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        this.classList.toggle('active');
+        const icon = this.querySelector('i');
+        
+        if (this.classList.contains('active')) {
+          icon.classList.remove('far');
+          icon.classList.add('fas');
+          // Here you would typically send data to a server
+          showNotification('Tip added to favorites!');
+        } else {
+          icon.classList.remove('fas');
+          icon.classList.add('far');
+          showNotification('Tip removed from favorites!');
+        }
+      });
+    });
+    
+    // Notification function
+    function showNotification(message) {
+      // Create notification element
+      const notification = document.createElement('div');
+      notification.textContent = message;
+      notification.style.position = 'fixed';
+      notification.style.bottom = '20px';
+      notification.style.right = '20px';
+      notification.style.backgroundColor = 'var(--pink)';
+      notification.style.color = 'white';
+      notification.style.padding = '10px 20px';
+      notification.style.borderRadius = '50px';
+      notification.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+      notification.style.zIndex = '1000';
+      notification.style.opacity = '0';
+      notification.style.transform = 'translateY(20px)';
+      notification.style.transition = 'all 0.3s ease';
+      
+      // Add to document
+      document.body.appendChild(notification);
+      
+      // Animate in
+      setTimeout(() => {
+        notification.style.opacity = '1';
+        notification.style.transform = 'translateY(0)';
+      }, 10);
+      
+      // Remove after 3 seconds
+      setTimeout(() => {
+        notification.style.opacity = '0';
+        notification.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+          document.body.removeChild(notification);
+        }, 300);
+      }, 3000);
+    }
+    
+    // Add staggered animation delay to tips
+    tips.forEach((tip, index) => {
+      tip.style.animationDelay = `${index * 0.1}s`;
+    });
+    
+    // Add hover effect to tips with GSAP-like animation
+    tips.forEach(tip => {
+      tip.addEventListener('mouseenter', () => {
+        tip.style.transform = 'translateY(-8px) scale(1.02)';
+      });
+      
+      tip.addEventListener('mouseleave', () => {
+        tip.style.transform = 'translateY(0) scale(1)';
+      });
+    });
+  </script>
+</body>
+</html>

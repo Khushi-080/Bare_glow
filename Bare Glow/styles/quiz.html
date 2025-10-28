@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skincare Quiz - Bare Glow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --cream: #FFF9F6;
+            --pink: #F8C8DC;
+            --lavender: #D1C4E9;
+            --peach: #FFD6A5;
+            --beige: #faf3f0;
+            --dark-text: #222222;
+            --light-text: #555555;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--light-text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--pink), var(--peach));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(248, 200, 220, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(248, 200, 220, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark-text);
+            border: 2px solid var(--pink);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(248, 200, 220, 0.1);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--pink), var(--peach));
+            margin: 15px auto;
+            border-radius: 3px;
+        }
+
+        /* Header Styles */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            z-index: 100;
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--pink), var(--lavender));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(248, 200, 220, 0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-menu a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--pink);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover:after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .signup-btn {
+            background: linear-gradient(90deg, var(--pink), var(--peach));
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--beige);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--pink), var(--peach));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .question-count {
+            text-align: center;
+            color: var(--light-text);
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            text-align: center;
+            margin-bottom: 30px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            padding: 18px 20px;
+            background: var(--beige);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            background: rgba(248, 200, 220, 0.3);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(248, 200, 220, 0.5);
+            border: 2px solid var(--pink);
+        }
+
+        .option input {
+            margin-right: 15px;
+        }
+
+        .quiz-buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Results Section */
+        .results-container {
+            text-align: center;
+            display: none;
+        }
+
+        .skin-type-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--pink);
+        }
+
+        .skin-type-title {
+            color: var(--pink);
+            margin-bottom: 15px;
+        }
+
+        .skin-type-desc {
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .product-recommendations {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: var(--beige);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .product-icon {
+            font-size: 2rem;
+            color: var(--pink);
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--white);
+            padding: 60px 0 30px;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--pink), var(--lavender));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .footer-tagline {
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: var(--light-text);
+        }
+
+        .footer-links a:hover {
+            color: var(--pink);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--pink), var(--lavender));
+            color: var(--white);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            color: var(--light-text);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .product-recommendations, .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .quiz-container {
+                padding: 25px;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .product-recommendations, .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .quiz-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Bare Glow</a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="skincare.html" style="color: var(--pink);">Skincare</a></li>
+                <li><a href="haircare.html">Haircare</a></li>
+                <li><a href="extratips2.html">Extra Tips</a></li>
+                <li><a href="about2.html">About</a></li>
+                <li><a href="review.html">Review</a></li>
+            </ul>
+            
+            <div class="auth-buttons">
+                <a href="login2.html">Sign In</a>
+                <a href="signup2.html" class="signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quiz Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Discover Your Skin Type</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 40px;">Take our quick quiz to understand your skin better and get personalized product recommendations for your unique skincare needs.</p>
+            
+            <div class="quiz-container">
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="question-count" id="question-count">Question 1 of 7</div>
+                
+                <div id="quiz-content">
+                    <h3 class="question-text" id="question-text">How does your skin feel a few hours after cleansing?</h3>
+                    
+                    <div class="options-container" id="options-container">
+                        <label class="option">
+                            <input type="radio" name="answer" value="A">
+                            Tight, dry, or flaky
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="answer" value="B">
+                            Shiny all over, especially in T-zone
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="answer" value="C">
+                            Shiny in T-zone but normal/dry on cheeks
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="answer" value="D">
+                            Comfortable and balanced
+                        </label>
+                    </div>
+                    
+                    <div class="quiz-buttons">
+                        <button class="btn btn-secondary" id="prev-btn" disabled>Previous</button>
+                        <button class="btn btn-primary" id="next-btn">Next Question</button>
+                    </div>
+                </div>
+                
+                <div class="results-container" id="results-container">
+                    <div class="skin-type-icon" id="result-icon"></div>
+                    <h2 class="skin-type-title" id="result-title"></h2>
+                    <p class="skin-type-desc" id="result-desc"></p>
+                    
+                    <h3>Recommended Products</h3>
+                    <div class="product-recommendations" id="product-recommendations">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                    
+                    <div style="margin-top: 40px;">
+                        <a href="#" class="btn btn-primary">View Full Skincare Guide</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">Bare Glow</div>
+                    <p class="footer-tagline">Glow everyday, naturally.</p>
+                </div>
+                
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Skincare</a></li>
+                        <li><a href="#">Haircare</a></li>
+                        <li><a href="#">Makeup</a></li>
+                        <li><a href="#">Extra Tips</a></li>
+                        <li><a href="#">About</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Connect With Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 Bare Glow. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Quiz questions and answers
+        const quizQuestions = [
+            {
+                question: "How does your skin feel a few hours after cleansing?",
+                options: [
+                    { text: "Tight, dry, or flaky", value: "A" },
+                    { text: "Shiny all over, especially in T-zone", value: "B" },
+                    { text: "Shiny in T-zone but normal/dry on cheeks", value: "C" },
+                    { text: "Comfortable and balanced", value: "D" }
+                ]
+            },
+            {
+                question: "How often do you experience breakouts?",
+                options: [
+                    { text: "Rarely or never", value: "A" },
+                    { text: "Frequently, all over face", value: "B" },
+                    { text: "Occasionally, mostly in T-zone", value: "C" },
+                    { text: "Infrequently and minor", value: "D" }
+                ]
+            },
+            {
+                question: "How does your skin react to new products?",
+                options: [
+                    { text: "Often becomes irritated or red", value: "A" },
+                    { text: "Usually fine, might cause more oiliness", value: "B" },
+                    { text: "Varies by area of face", value: "C" },
+                    { text: "Generally no reaction", value: "D" }
+                ]
+            },
+            {
+                question: "How visible are your pores?",
+                options: [
+                    { text: "Almost invisible", value: "A" },
+                    { text: "Large and noticeable, especially on nose and cheeks", value: "B" },
+                    { text: "Visible in T-zone but smaller elsewhere", value: "C" },
+                    { text: "Small and barely visible", value: "D" }
+                ]
+            },
+            {
+                question: "How does your skin feel by the end of the day?",
+                options: [
+                    { text: "Tight and uncomfortable", value: "A" },
+                    { text: "Oily and shiny", value: "B" },
+                    { text: "Oily in T-zone, normal elsewhere", value: "C" },
+                    { text: "Comfortable and fresh", value: "D" }
+                ]
+            },
+            {
+                question: "How does your skin react to sun exposure?",
+                options: [
+                    { text: "Burns easily, may develop rashes", value: "A" },
+                    { text: "Tans easily, rarely burns", value: "B" },
+                    { text: "Tans but might burn in sensitive areas", value: "C" },
+                    { text: "Tans gradually, might burn after long exposure", value: "D" }
+                ]
+            },
+            {
+                question: "How does your skin look and feel in winter/dry climates?",
+                options: [
+                    { text: "Very dry, flaky, and uncomfortable", value: "A" },
+                    { text: "Less oily than usual but still produces oil", value: "B" },
+                    { text: "Cheeks get very dry, T-zone is normal", value: "C" },
+                    { text: "Slightly drier but generally balanced", value: "D" }
+                ]
+            }
+        ];
+
+        // Skin type results
+        const skinTypes = {
+            DRY: {
+                title: "Dry Skin",
+                icon: "fas fa-snowflake",
+                desc: "Your skin produces less sebum than normal skin, which can lead to a compromised skin barrier and difficulty retaining moisture. You may experience flakiness, rough patches, and feelings of tightness.",
+                products: [
+                    { name: "Cream Cleanser", icon: "fas fa-pump-soap", desc: "Gentle formula that doesn't strip natural oils" },
+                    { name: "Rich Moisturizer", icon: "fas fa-tint", desc: "Hydrates and repairs skin barrier" },
+                    { name: "Facial Oil", icon: "fas fa-oil-can", desc: "Locks in moisture overnight" }
+                ]
+            },
+            OILY: {
+                title: "Oily Skin",
+                icon: "fas fa-fire",
+                desc: "Your skin produces excess sebum, leading to a shiny complexion and enlarged pores. While oily skin is more prone to breakouts, it tends to age slower and develop fewer wrinkles.",
+                products: [
+                    { name: "Gel Cleanser", icon: "fas fa-pump-soap", desc: "Removes excess oil without over-drying" },
+                    { name: "Oil-Free Moisturizer", icon: "fas fa-tint", desc: "Hydrates without adding shine" },
+                    { name: "Clay Mask", icon: "fas fa-mask", desc: "Absorbs excess oil weekly" }
+                ]
+            },
+            COMBINATION: {
+                title: "Combination Skin",
+                icon: "fas fa-adjust",
+                desc: "Your skin has both oily and dry areas, typically with an oily T-zone (forehead, nose, chin) and normal to dry cheeks. This skin type requires balanced care for different facial zones.",
+                products: [
+                    { name: "Balancing Cleanser", icon: "fas fa-pump-soap", desc: "Cleanses without disrupting skin's balance" },
+                    { name: "Lightweight Moisturizer", icon: "fas fa-tint", desc: "Hydrates dry areas without overwhelming oily zones" },
+                    { name: "Targeted Treatments", icon: "fas fa-crosshairs", desc: "Different products for different areas" }
+                ]
+            },
+            NORMAL: {
+                title: "Normal Skin",
+                icon: "fas fa-balance-scale",
+                desc: "Your skin is well-balanced with minimal concerns. It has good moisture retention, small pores, and rarely experiences breakouts or sensitivity. Maintenance and protection are key for preserving this balance.",
+                products: [
+                    { name: "Gentle Cleanser", icon: "fas fa-pump-soap", desc: "Maintains skin's natural balance" },
+                    { name: "Hydrating Moisturizer", icon: "fas fa-tint", desc: "Lightweight daily hydration" },
+                    { name: "Antioxidant Serum", icon: "fas fa-shield-alt", desc: "Protects against environmental damage" }
+                ]
+            },
+            SENSITIVE: {
+                title: "Sensitive Skin",
+                icon: "fas fa-heart",
+                desc: "Your skin is reactive and prone to redness, itching, or irritation. It may react to certain ingredients, environmental factors, or even stress. Gentle, soothing products with minimal ingredients work best.",
+                products: [
+                    { name: "Soothing Cleanser", icon: "fas fa-pump-soap", desc: "Calms while cleansing gently" },
+                    { name: "Barrier Repair Cream", icon: "fas fa-tint", desc: "Strengthens sensitive skin" },
+                    { name: "Mineral Sunscreen", icon: "fas fa-sun", desc: "Protects without irritation" }
+                ]
+            }
+        };
+
+        // Quiz state
+        let currentQuestion = 0;
+        let answers = [];
+        const progressBar = document.getElementById('progress');
+        const questionCount = document.getElementById('question-count');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const quizContent = document.getElementById('quiz-content');
+        const resultsContainer = document.getElementById('results-container');
+        const resultIcon = document.getElementById('result-icon');
+        const resultTitle = document.getElementById('result-title');
+        const resultDesc = document.getElementById('result-desc');
+        const productRecs = document.getElementById('product-recommendations');
+
+        // Initialize the quiz
+        function initQuiz() {
+            showQuestion();
+            
+            // Add event listeners
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            
+            // Add event listener for option selection
+            optionsContainer.addEventListener('change', function(e) {
+                if (e.target.name === 'answer') {
+                    answers[currentQuestion] = e.target.value;
+                    nextBtn.disabled = false;
+                }
+            });
+        }
+
+        // Show current question
+        function showQuestion() {
+            const question = quizQuestions[currentQuestion];
+            questionCount.textContent = `Question ${currentQuestion + 1} of ${quizQuestions.length}`;
+            questionText.textContent = question.question;
+            
+            // Update progress bar
+            progressBar.style.width = `${((currentQuestion + 1) / quizQuestions.length) * 100}%`;
+            
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+            
+            // Add new options
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('label');
+                optionElement.className = 'option';
+                
+                // Check if this option was previously selected
+                const isChecked = answers[currentQuestion] === option.value;
+                
+                optionElement.innerHTML = `
+                    <input type="radio" name="answer" value="${option.value}" ${isChecked ? 'checked' : ''}>
+                    ${option.text}
+                `;
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Update buttons
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === quizQuestions.length - 1) {
+                nextBtn.textContent = 'See Results';
+            } else {
+                nextBtn.textContent = 'Next Question';
+            }
+            
+            // Disable next button if no answer selected for current question
+            nextBtn.disabled = answers[currentQuestion] === undefined;
+        }
+
+        // Show previous question
+        function showPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        // Show next question or results
+        function showNextQuestion() {
+            if (answers[currentQuestion] === undefined) {
+                alert('Please select an answer before continuing.');
+                return;
+            }
+            
+            if (currentQuestion < quizQuestions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Calculate and show results
+        function showResults() {
+            // Calculate skin type based on answers
+            let skinType;
+            const answerCount = {
+                'A': 0, // Dry
+                'B': 0, // Oily
+                'C': 0, // Combination
+                'D': 0  // Normal
+            };
+            
+            // Count answers
+            answers.forEach(answer => {
+                if (answerCount.hasOwnProperty(answer)) {
+                    answerCount[answer]++;
+                }
+            });
+            
+            // Determine skin type based on majority answers
+            let maxCount = 0;
+            for (const [key, count] of Object.entries(answerCount)) {
+                if (count > maxCount) {
+                    maxCount = count;
+                    
+                    switch(key) {
+                        case 'A': skinType = skinTypes.DRY; break;
+                        case 'B': skinType = skinTypes.OILY; break;
+                        case 'C': skinType = skinTypes.COMBINATION; break;
+                        case 'D': skinType = skinTypes.NORMAL; break;
+                    }
+                }
+            }
+            
+            // Check for sensitive skin (if many A answers with certain patterns)
+            if (answerCount['A'] >= 3 && answers[2] === 'A') {
+                skinType = skinTypes.SENSITIVE;
+            }
+            
+            // Display results
+            resultIcon.className = `skin-type-icon ${skinType.icon}`;
+            resultTitle.textContent = skinType.title;
+            resultDesc.textContent = skinType.desc;
+            
+            // Display product recommendations
+            productRecs.innerHTML = '';
+            skinType.products.forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.className = 'product-card';
+                productElement.innerHTML = `
+                    <div class="product-icon"><i class="${product.icon}"></i></div>
+                    <h4>${product.name}</h4>
+                    <p>${product.desc}</p>
+                `;
+                productRecs.appendChild(productElement);
+            });
+            
+            // Show results, hide quiz
+            quizContent.style.display = 'none';
+            resultsContainer.style.display = 'block';
+        }
+
+        // Initialize the quiz when page loads
+        document.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>

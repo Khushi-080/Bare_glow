@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rate Us - Bare Glow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --cream: #FFF9F6;
+            --pink: #F8C8DC;
+            --lavender: #D1C4E9;
+            --peach: #FFD6A5;
+            --beige: #faf3f0;
+            --dark-text: #222222;
+            --light-text: #555555;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--light-text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--pink), var(--peach));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(248, 200, 220, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(248, 200, 220, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark-text);
+            border: 2px solid var(--pink);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(248, 200, 220, 0.1);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--pink), var(--peach));
+            margin: 15px auto;
+            border-radius: 3px;
+        }
+
+        /* Header Styles */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            z-index: 100;
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--pink), var(--lavender));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(248, 200, 220, 0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-menu a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--pink);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover:after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .signup-btn {
+            background: linear-gradient(90deg, var(--pink), var(--peach));
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        /* Review Hero Section */
+        .review-hero {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--peach), var(--lavender));
+        }
+
+        .review-hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='1' fill='%23ffffff' opacity='0.5'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .review-hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            color: var(--dark-text);
+        }
+
+        .review-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--dark-text);
+        }
+
+        /* Review Form Section */
+        .review-form-section {
+            background-color: var(--white);
+        }
+
+        .review-form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--pink);
+            box-shadow: 0 0 0 2px rgba(248, 200, 220, 0.3);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Rating System */
+        .rating-system {
+            margin-bottom: 30px;
+        }
+
+        .rating-category {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .rating-category:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .rating-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .rating-title span {
+            font-weight: 500;
+        }
+
+        .rating-value {
+            color: var(--pink);
+            font-weight: 600;
+        }
+
+        .stars {
+            display: flex;
+            gap: 5px;
+        }
+
+        .star {
+            font-size: 28px;
+            color: #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .star:hover {
+            color: var(--peach);
+        }
+
+        .star.active {
+            color: var(--pink);
+        }
+
+        .overall-rating {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: var(--beige);
+            border-radius: 15px;
+        }
+
+        .overall-rating-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--pink);
+            line-height: 1;
+            margin: 15px 0;
+        }
+
+        .overall-stars {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin: 15px 0;
+        }
+
+        .overall-star {
+            font-size: 32px;
+            color: var(--pink);
+        }
+
+        /* Review List */
+        .reviews-section {
+            background-color: var(--beige);
+        }
+
+        .reviews-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pink), var(--lavender));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+        }
+
+        .review-date {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        .review-stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+
+        .stat i {
+            color: var(--pink);
+        }
+
+        .review-content {
+            margin-bottom: 20px;
+        }
+
+        .review-text {
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--white);
+            padding: 60px 0 30px;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--pink), var(--lavender));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .footer-tagline {
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: var(--light-text);
+        }
+
+        .footer-links a:hover {
+            color: var(--pink);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--pink), var(--lavender));
+            color: var(--white);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            color: var(--light-text);
+        }
+
+        /* Thank You Message */
+        .thank-you-message {
+            text-align: center;
+            padding: 60px 0;
+            background: var(--beige);
+            border-radius: 20px;
+            margin: 40px 0;
+            display: none;
+        }
+
+        .thank-you-message i {
+            font-size: 4rem;
+            color: var(--pink);
+            margin-bottom: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .review-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .review-form-container {
+                padding: 30px 20px;
+            }
+            
+            .review-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .rating-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Bare Glow</a>
+            
+            <ul class="nav-menu">
+               <li><a href="index.html">Home</a></li>
+                        <li><a href="skincare.html">Skincare</a></li>
+                        <li><a href="haircare.html">Haircare</a></li>
+                        <li><a href="extratips2.html">Extra Tips</a></li>
+                        <li><a href="about2.html">About</a></li>
+                        <li><a href="review.html">Review</a></li>
+            </ul>
+            
+            <div class="auth-buttons">
+                <a href="login2.html">Sign In</a>
+                <a href="signup2.html" class="signup-btn">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Review Hero Section -->
+    <section class="review-hero">
+        <div class="container hero-content">
+            <h1>Share Your Experience</h1>
+            <p>Your feedback helps us improve and create a better experience for everyone</p>
+        </div>
+    </section>
+
+    <!-- Review Form Section -->
+    <section class="review-form-section">
+        <div class="container">
+            <h2 class="section-title">Rate Our App</h2>
+            
+            <div class="review-form-container">
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="reviewerName">Your Name</label>
+                        <input type="text" id="reviewerName" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reviewerEmail">Email Address</label>
+                        <input type="email" id="reviewerEmail" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="rating-system">
+                        <h3>How would you rate these aspects?</h3>
+                        
+                        <div class="rating-category">
+                            <div class="rating-title">
+                                <span>App Design & Interface</span>
+                                <span class="rating-value" id="designRatingValue">0</span>
+                            </div>
+                            <div class="stars">
+                                <div class="star" data-rating="1" data-category="design">☆</div>
+                                <div class="star" data-rating="2" data-category="design">☆</div>
+                                <div class="star" data-rating="3" data-category="design">☆</div>
+                                <div class="star" data-rating="4" data-category="design">☆</div>
+                                <div class="star" data-rating="5" data-category="design">☆</div>
+                            </div>
+                        </div>
+                        
+                        <div class="rating-category">
+                            <div class="rating-title">
+                                <span>Content Quality</span>
+                                <span class="rating-value" id="contentRatingValue">0</span>
+                            </div>
+                            <div class="stars">
+                                <div class="star" data-rating="1" data-category="content">☆</div>
+                                <div class="star" data-rating="2" data-category="content">☆</div>
+                                <div class="star" data-rating="3" data-category="content">☆</div>
+                                <div class="star" data-rating="4" data-category="content">☆</div>
+                                <div class="star" data-rating="5" data-category="content">☆</div>
+                            </div>
+                        </div>
+                        
+                        <div class="rating-category">
+                            <div class="rating-title">
+                                <span>Ease of Use</span>
+                                <span class="rating-value" id="easeRatingValue">0</span>
+                            </div>
+                            <div class="stars">
+                                <div class="star" data-rating="1" data-category="ease">☆</div>
+                                <div class="star" data-rating="2" data-category="ease">☆</div>
+                                <div class="star" data-rating="3" data-category="ease">☆</div>
+                                <div class="star" data-rating="4" data-category="ease">☆</div>
+                                <div class="star" data-rating="5" data-category="ease">☆</div>
+                            </div>
+                        </div>
+                        
+                        <div class="rating-category">
+                            <div class="rating-title">
+                                <span>Feature Set</span>
+                                <span class="rating-value" id="featureRatingValue">0</span>
+                            </div>
+                            <div class="stars">
+                                <div class="star" data-rating="1" data-category="feature">☆</div>
+                                <div class="star" data-rating="2" data-category="feature">☆</div>
+                                <div class="star" data-rating="3" data-category="feature">☆</div>
+                                <div class="star" data-rating="4" data-category="feature">☆</div>
+                                <div class="star" data-rating="5" data-category="feature">☆</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="overall-rating">
+                        <h3>Your Overall Rating</h3>
+                        <div class="overall-rating-value" id="overallRatingValue">0</div>
+                        <div class="overall-stars" id="overallStars">
+                            <div class="overall-star">☆</div>
+                            <div class="overall-star">☆</div>
+                            <div class="overall-star">☆</div>
+                            <div class="overall-star">☆</div>
+                            <div class="overall-star">☆</div>
+                        </div>
+                        <p>Based on your category ratings</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reviewTitle">Review Title</label>
+                        <input type="text" id="reviewTitle" placeholder="Give your review a title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reviewText">Your Review</label>
+                        <textarea id="reviewText" placeholder="Share your experience with our app..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Review</button>
+                </form>
+                
+                <div class="thank-you-message" id="thankYouMessage">
+                    <i class="fas fa-check-circle"></i>
+                    <h2>Thank You for Your Feedback!</h2>
+                    <p>Your review has been submitted successfully.</p>
+                    <a href="#" class="btn btn-secondary" style="margin-top: 20px;">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+        <div class="container">
+            <h2 class="section-title">What Our Users Say</h2>
+            
+            <div class="reviews-container" id="reviewsContainer">
+                <!-- Reviews will be added here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">Bare Glow</div>
+                    <p class="footer-tagline">Glow everyday, naturally.</p>
+                </div>
+                
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                      <li><a href="index.html">Home</a></li>
+                        <li><a href="skincare.html">Skincare</a></li>
+                        <li><a href="haircare.html">Haircare</a></li>
+                        <li><a href="extratips2.html">Extra Tips</a></li>
+                        <li><a href="about2.html">About</a></li>
+                        <li><a href="review.html">Review</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Connect With Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 Bare Glow. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sample reviews data
+            const sampleReviews = [
+                {
+                    name: "Emily Johnson",
+                    date: "2023-10-15",
+                    design: 5,
+                    content: 4,
+                    ease: 5,
+                    feature: 4,
+                    title: "Beautiful and helpful app!",
+                    text: "I absolutely love the Bare Glow app. The interface is so beautiful and intuitive. The skincare routines have really helped improve my skin, and I look forward to using the app every day."
+                },
+                {
+                    name: "Sophia Williams",
+                    date: "2023-10-10",
+                    design: 4,
+                    content: 5,
+                    ease: 4,
+                    feature: 4,
+                    title: "Great content, beautiful design",
+                    text: "The content in this app is exceptional. I've learned so much about proper skincare routines. The app is easy to navigate and visually appealing. Highly recommend!"
+                },
+                {
+                    name: "Olivia Martinez",
+                    date: "2023-10-05",
+                    design: 5,
+                    content: 5,
+                    ease: 5,
+                    feature: 5,
+                    title: "Life-changing skincare advice",
+                    text: "This app has completely transformed my skincare routine. My skin has never looked better. The personalized recommendations are spot on, and the interface is a joy to use."
+                }
+            ];
+            
+            // Display sample reviews
+            const reviewsContainer = document.getElementById('reviewsContainer');
+            
+            sampleReviews.forEach(review => {
+                const reviewCard = document.createElement('div');
+                reviewCard.className = 'review-card';
+                
+                // Calculate average rating
+                const avgRating = ((review.design + review.content + review.ease + review.feature) / 4).toFixed(1);
+                
+                // Format date
+                const formattedDate = new Date(review.date).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                
+                // Create stars HTML for display
+                let starsHTML = '';
+                for (let i = 1; i <= 5; i++) {
+                    starsHTML += `<i class="fas fa-star" style="color: ${i <= avgRating ? 'var(--pink)' : '#ddd'}"></i>`;
+                }
+                
+                reviewCard.innerHTML = `
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">${review.name.charAt(0)}</div>
+                            <div>
+                                <div class="reviewer-name">${review.name}</div>
+                                <div class="review-date">${formattedDate}</div>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <div class="overall-stars">${starsHTML}</div>
+                            <div class="rating-value">${avgRating}/5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="review-stats">
+                        <div class="stat"><i class="fas fa-paint-brush"></i> Design: ${review.design}/5</div>
+                        <div class="stat"><i class="fas fa-book"></i> Content: ${review.content}/5</div>
+                        <div class="stat"><i class="fas fa-mouse-pointer"></i> Ease: ${review.ease}/5</div>
+                        <div class="stat"><i class="fas fa-cogs"></i> Features: ${review.feature}/5</div>
+                    </div>
+                    
+                    <div class="review-content">
+                        <h3>${review.title}</h3>
+                        <p class="review-text">${review.text}</p>
+                    </div>
+                `;
+                
+                reviewsContainer.appendChild(reviewCard);
+            });
+            
+            // Rating functionality
+            const stars = document.querySelectorAll('.star');
+            const ratingValues = {
+                design: 0,
+                content: 0,
+                ease: 0,
+                feature: 0
+            };
+            
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update rating value
+                    ratingValues[category] = rating;
+                    
+                    // Update rating display
+                    document.getElementById(`${category}RatingValue`).textContent = rating;
+                    
+                    // Update stars for this category
+                    const categoryStars = document.querySelectorAll(`.star[data-category="${category}"]`);
+                    categoryStars.forEach((s, index) => {
+                        if (index < rating) {
+                            s.classList.add('active');
+                            s.innerHTML = '★';
+                        } else {
+                            s.classList.remove('active');
+                            s.innerHTML = '☆';
+                        }
+                    });
+                    
+                    // Update overall rating
+                    updateOverallRating();
+                });
+            });
+            
+            function updateOverallRating() {
+                const values = Object.values(ratingValues);
+                const total = values.reduce((sum, value) => sum + value, 0);
+                const overallRating = values.every(v => v > 0) ? (total / values.length).toFixed(1) : 0;
+                
+                document.getElementById('overallRatingValue').textContent = overallRating;
+                
+                // Update overall stars display
+                const overallStars = document.querySelectorAll('.overall-star');
+                overallStars.forEach((star, index) => {
+                    if (index < Math.round(overallRating)) {
+                        star.innerHTML = '★';
+                        star.style.color = 'var(--pink)';
+                    } else {
+                        star.innerHTML = '☆';
+                        star.style.color = '#ddd';
+                    }
+                });
+            }
+            
+            // Form submission
+            const reviewForm = document.getElementById('reviewForm');
+            const thankYouMessage = document.getElementById('thankYouMessage');
+            
+            reviewForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate that all categories are rated
+                if (Object.values(ratingValues).some(value => value === 0)) {
+                    alert('Please rate all categories before submitting your review.');
+                    return;
+                }
+                
+                // In a real application, you would send the data to a server here
+                // For this example, we'll just show the thank you message
+                
+                // Hide form and show thank you message
+                reviewForm.style.display = 'none';
+                thankYouMessage.style.display = 'block';
+                
+                // You could also add the new review to the page dynamically
+                // For simplicity, we're not doing that in this example
+            });
+        });
+    </script>
+</body>
+</html>
